@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Drachenspiel - Dice roller</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="icon" href="/media/favicon.ico" type="image/x-icon" />
+</head>
+<body>
+<h1 id="dice-roller">Dice roller</h1>
+<p>Sebbene <em>Drachenspiel</em> sia un gioco di ruolo analogico,<br />
+un lanciatore di dadi digitale, da usare magari in caso di<br />
+necessità, potrebbe sempre tornare utile.</p>
+<p>Una panoramica su probabilità e medie dei risultati è<br />
+visionabile grazie a <a
+href="https://snake-eyes.io/?script=LTAEGUEMDcFNQC4At4HsBOBLA5pgdpADagDuWC8AZgK54DGCmqeAUIanUaKoQCYD6ZTBVABeUuVgsWIUAHk46LL3hCRCVKHSwADoUh14KupgC2XHanwIAzqWFJQdVKfN38oPNVMAjWOhsWNXhxGnpGZgAKaCIAShZQUHZOYhsEdDFEVDSsPGxouITQHMycgC5sG2ofSIAiSIBSXliGgDpG3gBqWNqAGlBahoBGXoaAJlr4xJ4BYMic+Ng8XmlZACVUWl5QSE9vPwyNHeKdWBNKTFhtr19-bkpQYzMiO0iVSkhqQgRQAAZ45JcMIMJh4LSbZaRG79J7mQg2KZJDhcUxfH7iIa-AB6bzOz3h3Ay-yK2gQ1HQYPMyFalHYGCh3lAACpQKjvqBOn9WgBWWKgAD0rLRLCWKxkYAAwkQ6F9IOokPhsKAdOhUD5ID5MIRhABPNjI4jIRX8FVqzKRIYC0AAZgAbHyWZjfqswAAVBV5bjUBA6b1aWBVb5BSR1V0ASTWYdAAAUAKJrUAAGVjoAlcnAKYAamHwOAAKqu2MAHTwk1AweEsDq0dV6s12oQAAPHphQNQbCYELteK2TJAO7Rds4bJAygNQK1WsV0oqaRgqXU2mNKH1EB7sCba3zJwMGiWS5MXaAACKwC54eC7fTobDwG4HJzMNKQPA-Siq0ysuWObU+dCQdA9UBYgkGoW9MipJBWlA28jwAMXwbZkHgcwAA9QBiQhqEvZYdl4bYfGYdtQEoDBHmoPRME4ChAmAkjaBBZgv1QwQHH4XgKO1aiA0iSdWkROjVUIAlxAAbz4gBfIo6LQ-hMMyYAYKkRIZMgFiOBlJQlkMOxxGdRJSIyVsMX6ABiISCV4VAihUg0MMyCybAAbUwABdGzQEwB5oFAAA+Zi5K4ZDWESUKAvk8RoA8xJZI08ltHoANMiGDzYHhWAvPs0RxFk+TguigK4q0xLdMKuhNISnSOVAFKwtFIp6sSUlyUpNTAuITlIli8r4u0pKwCGRZliPKVCBlfQaOVWsNS1XU1zlNd4G0QM3yIAkSAcDwnPYEh+gVbAkFcrQX1gujgQiMFTTrWaEB1fh-zyKse1gfodr2nAkAEuzn1sTJnrKZxTF9Ch+B+mxIi+lIvQQQGA36K6ZobS5SrB1pNhhlw4enOUbFaBH62EZHpLsq7Mn0kiyOMmqzPR2G7Csjy6NpzHMmZ0wAxc9ywsytn4F88Qdp2XDedAAAecR9scfKwsSUnxFJzl8Zu5HOdS4bEka-0yQpKa1RFYbxVTaVZXleAOwwHDtky3YLxIYoAGstWITA7DVLt8CufUofO0FHyB71YFB5xtH4F8BBsR3hN4ydIa4Za0VK8TJyk2yodyrhxEUsDlKRKHnFoBB+DQsniahyxrBsfgLyuK4S9ToKHpsQzzB8QhA57Qx+Hz18S6KWRE1QVAdG4RRQFgAxHGe-0VrbHReDlRVmIwohsKF7Zu8YT1ahsTBUIDWoikMzzkrM+Pvnp6ywrozDV-EM-bFV7nvJXvnwqClAQpl9PiEil+Co3oualzQ3xCOIe0a8aqEj+KldKmUQFiBym1PKH8CpwJfgg0AtpFqfxlo+AugD0LiAAcXTktUZaaw1gbMKshRrjTlPAcur47DVxUEhTQ2gJ6YIphkWoeBmDAB3nvGwB8n7LywvAAAfmA7BBVGG2CrrAGu2x5ZWCYQopR1VIhYLACAxEYV0gvibvODUbd2JUUDhvTIBi8BGPQC3UxHcLEQh+KQtWKxKFikSDQ42E0zbB0togRuzcF7MFLlwAg2siBBwthBJBXBOrEKAQNWOxBOB4H4NY2xn5QgvCkH3MAABBYSqA7Y2FOMsRecjXZ4EIDqTyDxzbaE8nYbAg93H1M8HKckUTGl82kWHZUqj5EsNruLUA5kAwJxkWFNJGSgnzisegbCDUqGgFkKeCgdiPYdJtrAUpkdnZ2HHhST29cQL9lBgc80iTCHiAmStBEUDIizMyc3CBzznEEOqq84xrd27mK7s4jB9yE6xERM1HWETumEGidoPaFyI5O31mKWQroTFJSOGkGJSskZJSPuPOgk9zF4NfF7LgiLhKbjVDYfo6oBBXRpayXeVwqU+EZa01A9LayJwkv0USvLQD8r5VJQ2BSdB6DqcXDayByKUW4rROyPsmIaC7DC56-BKB4GjvxEksBtatRYtKpA7FOJUXoeDPiQ0UWShQHQe2ng9kOydlNAMfUyXECVWCClarLgaq1Zaoo-B4WV29ZkQGwNA69NDssS5TttXgr1S1UASAEUHORUeAeQ8R53EcSSt8H5IFHG5C2QwLAj6OMBQXE+oBi0MzOU4Xqr4zGGD+gCyxLJeC2mkF4wp4ranFGDoqMJhpUCqrMSEBtxVC6OLKJAPtOpIgqqieqzVKSnWUqnkQxt07zGzvnfMA546-XxHyamFwEbdbXVxXYI+tQ6WrlqKYZlvAH0cpfdPBOw7QB0tZZkHFup7onSrEun1L1qY2jXU+veXKzTy2mgTW6gHHqLtHcuy4-QAAs-ReRfrfb+uDapEYAYereFDY7nr9FtHtbOJ6e0xngzdOpRxbw-F2fspF9bvX4fXaBxdSzYC0bWWAcAGgmn3xvWRSA2BsDaGwPQ7YYMkj0PQEULjDKnIVo3kdcQanaxFB-epzTzjtPfsgDBnwRQoMssM224zEFn2sqKHhmznctOZGc3p094A0pnB+DvPIsoMhkT0NC7hybx4qCMmCMMqrMAvi-RWkgGBlGgDeLZqt2Uap8gGbUY8BTjxyFqFA3L+WwwH1PWsF29s6kGAutDYGH7z5FDmLUEs4ZIwxnjEmFMBSABaYY5AADkoyRnABKAAEgNjMqYhvjh3EZqtO4itFfmwCpL6BthLYPIiOYORZzBIQNWBjDZmynEOJgVULZuAIAoBeJptAx47yONRRg0BUBjiXJQBoe5Sy0rM7+x0vx-g7ZDHtvIc47FyjqIN7w-hNDsx7JoHsiALutgvDpEcWBNBneu7d-w8AHsBmEJoF7mA3sfdaMuA8-RLSCgM1uEHlZ5gznBwdo7hGEOnbuIwS7yPR14-u2CInRwn1Yop8ub71OmXQYBzVIHYLmug5Z9gCHC5agw-ZpdhHTArs87R2cAMmOdc4-50sfHbYhdPfhy7DQ4vKBS9p9L6zDPFdM7ByrtntQawc5ulz87vPWym7uwTy3xPv3UGYO90An3Je-dAB5s0gPgeu4oMz3IHvjGHfV7DrXVwdfI71w6jHAFjd3CD+bwnVvw+R7tw7q0CefAK8SLt5Xquode+O8IP3KOA+47N4Lm2EeYg7E53b2Pq5dOJ7l8n5vSv09t6zxruHrI89I9bIX9HhuS-Y7Lzd-vIfB+oGH0Rpste4+O8n43q1R48x4C8gskgGUDpvjIgSolLaN7uot-fuxggn9IHRC5DGGdDokfw+goHDkPSun6Ckw3HpzVBgOkyLgc2gJ2CQIbzJn6F+CwJwOgVFWk1k3oUvRP2RlSzAOf1rhgH8CkzQFHjWhLXgA3gRDLUpmrVrUvlIH-wgNjUpTlk4PAJZUv2qloB-1MD-3AOZB41ZWcjciKFgP4HgJ8EyHkMUOELv2bnEOf0kMUJkK5jQI3Cs3M2UKQMMN-U5BEI0PIIAMkNMPU1kMSHkIwPEEcLaTMO-0sK4MkIb10PTUNkqwjhq0YjBFgMIIgPqz9HEwrFT1azwBLFjHADDHDBPFjETGTFAD6wG2G1AFGwmymx6xjDWHiIlDDEG2PHjBTDy0TFAEGzzAAFl4w5ATwow8tjwox2sClwxtsoiqx3cF92cr0u8V8exdgccec18+9g8LdHsw9Sdydo9KcvsftVwVD-tSYk8FcW959Pcl9c9EdddUci8t8sdlRd8BcQ9pjns5RXso9Ps69BQVjzMNi599tM9+iT9mxtcRjucLtxjy9BcLjrcxd5iJcljECDCUDaxJCnQni3dW9tic94dV99isBDibAjcd8gs99JjK8w9RdbdgT7dz8rR5DbCXdNiXjIcs9vcBimwhi4sTj-dfisSK9Q8jgfAI8+Ex9QT9D+AMD1j4hyTWdXjs9NdES9iC8DjN80Tt8GSJiWSATq9OSCS7ieSG8YToj9w8Aai5BMwesAAhMMRMRIgAAfSIKKKJKLKMKJPAKSqJqPqLWEaNaJtOdPaM6NLAFOeKFMpLeM5zpK+MZKuz+IPz2CP12HeK5KlysO4KEP5O6LTwpLVx2LFPz3X0lIN2lOOJN2ZIH1DOP1H2VKJMFGjMEKgJd0NloRNiWgDEsBsQYU71ui-2WlrJsEDj4ItCtHASTyPDWBrKfDQG9Aa3vnjJiLawjCjDjATBG3iOjCGwSPkDWAKTTETAKUjG23LBa2pPeKu3bE7G7F7DiwHDBGbKfCjxWynF6M90+1XBPLrNZW3CnEGC6L8IDFEzQCwFwAIGIGCHonCFBG6NZj4EEEkBYCAA">SnakeEyes</a>
+(nelle simulazioni si<br />
+presume che, laddove applicabile, ci siano sempre punti<br />
+esperienza sufficienti per poter effettuare<br />
+le trasformazioni dei dadi e ottenere così nuove abilità.<br />
+Le medie sono calcolate ponderando allo stesso modo<br />
+ciascun numero di dadi da 1 a 5, conferendo a ogni<br />
+configurazione di dadi un peso percentuale pari al 20%).</p>
+<p>Buona fortuna!</p>
+<h2 id="tiri-per-le-cose-vissute">Tiri per le cose vissute</h2>
+<p><button id="roll-d66">Tira</button></p>
+<div id="d66-result"></div>
+
+<h2 id="tiri-per-le-azioni-rischiose">Tiri per le azioni rischiose</h2>
+<p><label for="skill-level">Livello dell'abilità utilizzata:
+</label><br />
+<select id="skill-level"><br />
+<option value="1">1</option><br />
+<option value="2">2</option><br />
+<option value="3">3</option><br />
+<option value="4">4</option><br />
+</select><br />
+<label for="advantage">Vantaggio: </label><br />
+<select id="advantage"><br />
+<option value="no">No</option><br />
+<option value="yes">Sì</option><br />
+</select></p>
+<p><button id="roll-dice">Tira</button></p>
+<div id="dice-result"></div>
+
+<h2 id="tiri-per-i-responsi-oracolari">Tiri per i responsi
+oracolari</h2>
+<p><button id="roll-single-dice">Tira </button></p>
+<div id="single-dice-result"></div>
+
+<script src="roller.js"></script>
+
+<hr />
+<p><a
+href="https://libretranslate.com/?source=de&amp;target=it&amp;q=Drachenspiel"><em>Drachenspiel</em></a>
+- <a href="https://storiediruolo.com/gioco-di-ruolo/">Gioco di ruolo
+analogico</a> - <a
+href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA
+4.0</a></p>
+</body>
+</html>
